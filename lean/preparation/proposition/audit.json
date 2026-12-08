@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "R₁=2 and R₂=3 give the starting path. R₃=5 before truncation. At i=n there is no higher label.",
+      "clause": "finite-linear-jaco-graph",
+      "conclusion": "The remaining budget i minus the earlier neighbor count gives R_i−i. The graph joins precisely the ordered pairs i<j≤R_i within the vertex interval, viewed as undirected.",
+      "definitions": "The endpoints R_i are built recursively. The dummy entry at 0 is excluded. Finset.Icc 1 n is the vertex-label interval.",
+      "dependencies": "Kok §2, construction (a)–(c) and t₂⋆(v_i)=i−t₁(v_i), printed pages 2–3.",
+      "hypotheses": "At step i each earlier neighbor has a stored endpoint. At most i−1 earlier labels can reach i.",
+      "nonvacuity": "Every n≥3 contains the starting path. The subtraction agrees with integer subtraction because the earlier neighbor count is at most i−1.",
+      "quantifiers": "For each positive vertex label i, count earlier labels j with 1 ≤ j < i and then truncate edges at the graph order n.",
+      "scope_and_credit": "Kok specifies the underlying finite simple undirected linear Jaco graphs. The recurrence preserves every edge at each truncation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "J₃ has the unique maximum v₂. J₁₀ has maximum degree 6 shared by v₆ and v₇.",
+      "clause": "unique-maximum-degree",
+      "conclusion": "Cardinality one is equivalent to one vertex attaining the ordinary maximum degree.",
+      "definitions": "Mathlib SimpleGraph.degree counts undirected neighbors. maxDegree uses the finite graph. The subtype embedding maps vertices injectively to labels.",
+      "dependencies": "Kok §2 and Table 1 columns 5 and 8, printed pages 3–4.",
+      "hypotheses": "The graph at each considered order has a nonempty vertex type.",
+      "nonvacuity": "The construction defines every J_n in the quantified range and a maximum is attained in each.",
+      "quantifiers": "For each n≥3, count all vertices whose degree attains the maximum inside that graph.",
+      "scope_and_credit": "Conjecture 2.4 asks for orders with one maximum-degree vertex within each graph. Conjecture 2.3 asks for degree values attained at one graph order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A035336 starts 2, 7, 10. The first allowed index is 3 and its graph order is 10.",
+      "clause": "a035336-order-classification",
+      "conclusion": "The biconditional asserts both inclusions between the singleton-maximum orders and the A035336 tail.",
+      "definitions": "a035336 uses Real.goldenRatio=(1+√5)/2 and the natural floor of tφ. On the domain t≥3 this agrees with the integer floor and natural t−1 agrees with integer subtraction.",
+      "dependencies": "Kok §2.2, Conjecture 2.4, and OEIS A035336 with offset 1,1.",
+      "hypotheses": "The two lower bounds are explicit and the OEIS sequence is used at its original indices.",
+      "nonvacuity": "There are actual A035336 terms at the admitted indices and actual singleton maximum sets in the finite graph family.",
+      "quantifiers": "Every integer order n≥3 and a witness integer t≥3 are represented by naturals with those bounds.",
+      "scope_and_credit": "Johan Kok proposed this classification in July 2025. Conjecture 2.5(a) uses the shifted upper Wythoff sequence A001950, whose proposed orders begin 3, 5, 8, 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=3 only J₁₀ has the required order within the linear Jaco family. Its maximum-degree set has two elements.",
+      "clause": "p-graphical-consequence",
+      "conclusion": "Specialize the backward implication at n=a(t), with t as witness. This gives the required singleton maximum and p(J_{a(t)})=a(t).",
+      "definitions": "In the numerical realization of §1, p(G) is the vertex count on the selected graphs.",
+      "dependencies": "The §1 definition of p-graphical and the sentence beginning “Furthermore, it implies” after Conjecture 2.4.",
+      "hypotheses": "Since φ>1 and t≥3, a(t) is at least 3. Thus the biconditional applies at the proposed realizing order.",
+      "nonvacuity": "Every a(t) is a valid finite order. The failure concerns the singleton condition for that order.",
+      "quantifiers": "For each t≥3 the claimed realization uses the graph J_{a(t)} in the family selected by unique maximum degree.",
+      "scope_and_credit": "The printed parentheses for p(G) and the family notation are malformed. The vertex count on the selected family gives the consequence of the stated classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4634e458d06b0b4ba2bc2f11f21b447d2fc922b164baecc0bf55bfeddf764290",
+  "repository": "lean4human/L4H-20261208-100206-2475-KokJacoUniqueMaximumOrders",
+  "reviewer_operation": "site-review-wkM3IJ5z8mJj8yl-zRBkIKQM36SP-DzA2D0MGxFXn1c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original graph construction, maximum-degree multiplicity, both directions of the proposed range equality, and the two lower bounds agree with the frozen statement and Lean. The clause that begins “Furthermore, it implies” uses the vertex count on the singleton-maximum subfamily, as determined by §1 and the preceding classification. Applying the backward implication at n=a(t) supplies the realizing graph at every allowed index. This also explains why the order-10 entry in Kok’s Table 1 contradicts both the classification and its stated consequence.",
+  "source_digest": "6aa2e000753d67d4ca76c9208ff3ad58c783deb594281c5a9268a664e63f0679",
+  "target_id": "proposition"
+}
