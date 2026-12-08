@@ -24,6 +24,30 @@
           "value": "这一猜想等式刻画递归构造的图族中最大度恰由一个顶点达到的阶，将最大度顶点的数目与一个明确的取整数列的值域联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Orders 1 and 2 and sequence indices 1 and 2 lie outside the classification. The classification includes J₃ and the sequence term 10 at t=3.",
+        "correspondence": {
+          "conclusion": "The orders with a singleton maximum-degree set are exactly the values A035336(t) for t≥3.",
+          "correspondence": "The recursively computed endpoints exhaust each label’s remaining forward degree budget. The finite graph truncates those edges at n and counts the vertices attaining the ordinary maximum degree. A nonnegative real floor and the explicit index bound preserve the OEIS expression.",
+          "definitions": "Finite simple undirected J_n(x) via consecutive edges, the set of maximum-degree labels, and the A035336 golden-ratio floor formula.",
+          "hypotheses": "The order n is at least 3 and the sequence uses its original indices t≥3.",
+          "reviewer": "site-review-wkM3IJ5z8mJj8yl-zRBkIKQM36SP-DzA2D0MGxFXn1c",
+          "scope": "The target formalizes the complete biconditional. Its backward implication gives the p-graphical consequence with the vertex count on the selected family. The adjacent Conjecture 2.5(a) proposes a different order sequence.",
+          "source_statement": "Johan Kok, arXiv:2507.16500v1, Conjecture 2.4 and its stated consequence in §2.2, printed p. 5."
+        },
+        "dependencies": "Kok’s graph construction and Table 1, the §1 definition of p-graphical, and the published OEIS A035336 formula and offset. Lean uses Mathlib simple graphs and golden ratio.",
+        "domains": "Natural graph orders and indices bounded below by 3, vertex labels 1 through n, and a real golden ratio used inside a floor.",
+        "evidence": {
+          "audit_sha256": "f6bb12ba86ad898cad526943bf586dbf4a3f1605e7a298b05801c4139886d42d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4634e458d06b0b4ba2bc2f11f21b447d2fc922b164baecc0bf55bfeddf764290"
+        },
+        "nonvacuity": "Finite Jaco graphs exist at every quantified order. A035336(3)=10, and the maximum sets at orders 3 and 10 are exhibited in Table 1.",
+        "preparer": "site-publication-12e15dee9bb5bdda0ecb002a47b068e49c6e13ee",
+        "reviewer": "site-review-wkM3IJ5z8mJj8yl-zRBkIKQM36SP-DzA2D0MGxFXn1c",
+        "source_sha256": "6aa2e000753d67d4ca76c9208ff3ad58c783deb594281c5a9268a664e63f0679",
+        "target_digest": "d47c1fb62fa698d08c54435ab5bc5f215e9e30c3f2ea684e10309d5155625e1f"
+      },
       "source": {
         "authors": [
           "Johan Kok"
@@ -34,7 +58,7 @@
         "revision": "12e15dee9bb5bdda0ecb002a47b068e49c6e13ee",
         "sha256": "6aa2e000753d67d4ca76c9208ff3ad58c783deb594281c5a9268a664e63f0679"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d47c1fb62fa698d08c54435ab5bc5f215e9e30c3f2ea684e10309d5155625e1f"
     }
   }
